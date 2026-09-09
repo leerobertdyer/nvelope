@@ -5,7 +5,7 @@
       "namespace": "android_app",
       "package_name": "com.ldyer.nvelopes",
       "sha256_cert_fingerprints": [
-        "AA:BB:CC:DD:..."
+        "8A:47:D1:CC:63:89:4A:A0:76:CB:77:9D:36:79:B8:F7:80:91:AA:3B:11:64:10:5B:49:4C:02:FA:F6:6A:FB:0C"
       ]
     }
   },
@@ -15,7 +15,7 @@
       "namespace": "android_app",
       "package_name": "com.ldyer.nvelopes.dev",
       "sha256_cert_fingerprints": [
-        "11:22:33:44:..."
+        "14:FA:70:88:A0:F7:D2:9C:EA:88:93:02:E5:12:72:45:27:E2:9F:7A:EA:13:90:1D:53:37:6F:4E:D8:A0:A4:A2"
       ]
     }
   }
