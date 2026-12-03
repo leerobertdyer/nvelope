@@ -82,7 +82,7 @@ export default function Privacy() {
               If you join a shared budget, other members of that budget can see
               the budget data. We retain your account and budget data until you
               delete your account (or until a budget you own is deleted). You can
-              delete your account from Settings in the app or on the website.
+              delete your account from Settings in the app.
             </p>
           </section>
 
