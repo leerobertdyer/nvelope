@@ -1,72 +1,104 @@
-import { useEffect, useState } from "react";
-import { useDatabase } from "../../Context/DatabaseContext/useDatabase";
-import NavMenu from "./NavMenu";
-import { calculateCurrentIntervalStart, getIntervalDateRange, getNumberOfDaysFromInterval } from "../../util";
-import { differenceInCalendarDays, startOfDay } from "date-fns";
-import EditSpendingBudget from "../Forms/EditSpendingBudget";
+import { useState } from "react";
+import { Link, useLocation } from "react-router-dom";
+import { IoClose, IoMenu } from "react-icons/io5";
 
-export default function Header({ links }: { links: { label: string, href: string }[] }) {
-  const { totalSpendingBudget, payPeriodInterval, payDate } = useDatabase();
-  const [daysTillReset, setDaysTillReset] = useState(0);
-  const [showMenu, setShowMenu] = useState(false);
-  const [showEditSpendingBudget, setShowEditSpendingBudget] = useState(false);
+const NAV_LINKS = [
+  { label: "Home", href: "/" },
+  { label: "Help", href: "/support" },
+  { label: "Feedback", href: "/feedback" },
+  { label: "Privacy", href: "/privacy" },
+];
 
-  useEffect(() => {
-      // Handle Display for payPeriod and remaining Budget
-      if (!payDate || !payPeriodInterval) {
-        setDaysTillReset(0);
-        return;
-      }
-      const today = startOfDay(new Date());
+export default function Header() {
+  const [menuOpen, setMenuOpen] = useState(false);
+  const { pathname } = useLocation();
 
-      const currentPayPeriodStart = calculateCurrentIntervalStart(payDate.toDate(), payPeriodInterval)
-      // If today IS the period start, show the full period length
-      if (startOfDay(currentPayPeriodStart).getTime() === today.getTime()) {
-        const periodLength = getNumberOfDaysFromInterval(payPeriodInterval);
-        setDaysTillReset(periodLength);
-        return;
-      } 
-
-      let { end } = getIntervalDateRange(payPeriodInterval, currentPayPeriodStart);
-
-      const beginningOfPayday = startOfDay(payDate.toDate())
-      if (beginningOfPayday > today) {
-        // If setting payday to future, set end to the day BEFORE payday (last day of current period)
-        // This matches getIntervalDateRange which also subtracts 1 day to get the last day
-        end = startOfDay(payDate.toDate())
-        const diffDays = differenceInCalendarDays(end, today);
-        // Don't add 1 here since end is the reset day, not the last day of period
-        setDaysTillReset(diffDays > 0 ? diffDays : 1);
-        return;
-      }
-      
-      // Use differenceInCalendarDays for accurate day counting (adds 1 to include today)
-      const diffDays = differenceInCalendarDays(end, today);
-
-      setDaysTillReset(diffDays >= 0 ? diffDays + 1 : 0);
-  }, [payPeriodInterval, payDate, totalSpendingBudget]);
-  
-  if (showEditSpendingBudget) return <EditSpendingBudget handleBack={() => setShowEditSpendingBudget(false)}/>
+  const isActive = (href: string) =>
+    href === "/"
+      ? pathname === "/"
+      : pathname === href || (href === "/support" && pathname === "/help");
 
   return (
     <>
-      <div className="fixed inset-0 z-9990 flex items-center justify-evenly gap-8 w-full py-4 h-[5rem] bg-my-white-base border-b-2 select-none">
-        <p
-          className={`text-xl rounded-md text-my-white-light py-[.3rem] px-3 font-bold border-2 border-my-white-light
-              ${daysTillReset > 3
-                ? "bg-my-red-dark"
-                : "bg-my-green-dark"}`}>
-          {daysTillReset} days
-        </p>
-        <p
-          onClick={() => setShowEditSpendingBudget(true)}
-          className={`text-xl rounded-md text-my-white-light py-[.3rem] px-3 font-bold border-2 border-my-white-light cursor-pointer hover:opacity-80 transition-opacity
-            ${totalSpendingBudget <= 0 ? "bg-my-red-dark" : "bg-my-green-dark"}`}>
-          ${totalSpendingBudget.toFixed(2)}
-        </p>
-        <NavMenu showMenu={showMenu} setShowMenu={setShowMenu} links={links}/>
-      </div>
-      <div className="h-[4rem] w-full"></div>
+      <header className="fixed inset-x-0 top-0 z-50 h-16 bg-my-black-dark/80 backdrop-blur-md border-b border-my-white-light/15 select-none">
+        <div className="max-w-4xl mx-auto h-full px-5 flex items-center justify-between">
+          <Link
+            to="/"
+            onClick={() => setMenuOpen(false)}
+            className="flex items-center gap-2.5 text-xl text-my-white-dark hover:opacity-85 transition-opacity"
+          >
+            <img
+              src="/images/nvelopesIconV2.png"
+              alt="Nvelopes"
+              className="w-8 h-8 rounded-lg"
+            />
+            <span>Nvelopes</span>
+          </Link>
+
+          <nav aria-label="Main navigation" className="hidden sm:flex items-center gap-1">
+            {NAV_LINKS.map((link) => {
+              const active = isActive(link.href);
+              return (
+                <Link
+                  key={link.href}
+                  to={link.href}
+                  className={`px-3.5 py-1.5 rounded-md text-sm transition-colors ${
+                    active
+                      ? "bg-my-white-dark/15 text-my-white-dark"
+                      : "text-my-white-light/80 hover:text-my-white-light hover:bg-my-white-light/10"
+                  }`}
+                >
+                  {link.label}
+                </Link>
+              );
+            })}
+          </nav>
+
+          <button
+            type="button"
+            aria-label={menuOpen ? "Close menu" : "Open menu"}
+            aria-expanded={menuOpen}
+            onClick={() => setMenuOpen((prev) => !prev)}
+            className="sm:hidden p-2 rounded-md text-my-white-light hover:bg-my-white-light/10 transition-colors cursor-pointer"
+          >
+            {menuOpen ? <IoClose size={26} /> : <IoMenu size={26} />}
+          </button>
+        </div>
+
+        {menuOpen && (
+          <>
+            <button
+              type="button"
+              aria-label="Close menu"
+              onClick={() => setMenuOpen(false)}
+              className="sm:hidden fixed inset-0 top-16 bg-black/40"
+            />
+            <nav
+              aria-label="Mobile navigation"
+              className="sm:hidden relative bg-my-black-dark/95 backdrop-blur-md border-b border-my-white-light/15 px-5 py-3 flex flex-col gap-1"
+            >
+              {NAV_LINKS.map((link) => {
+                const active = isActive(link.href);
+                return (
+                  <Link
+                    key={link.href}
+                    to={link.href}
+                    onClick={() => setMenuOpen(false)}
+                    className={`px-3.5 py-2.5 rounded-md text-base transition-colors ${
+                      active
+                        ? "bg-my-white-dark/15 text-my-white-dark"
+                        : "text-my-white-light/85 hover:text-my-white-light hover:bg-my-white-light/10"
+                    }`}
+                  >
+                    {link.label}
+                  </Link>
+                );
+              })}
+            </nav>
+          </>
+        )}
+      </header>
+      <div className="h-16 w-full" />
     </>
   );
 }

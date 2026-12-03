@@ -1,20 +1,25 @@
 import { useState, useCallback, type ReactNode } from "react";
 import { ToastContext, type Toast, type ToastType } from "./ToastContext";
 import ToastContainer from "../../components/Notifications/Toast";
-import { randomUUID } from "../../util";
 
-const TOAST_DURATION = 3000; // 3 seconds
+const TOAST_DURATION = 3000;
+
+function createToastId(): string {
+  if (typeof crypto !== "undefined" && typeof crypto.randomUUID === "function") {
+    return crypto.randomUUID();
+  }
+  return `${Date.now()}-${Math.random().toString(36).slice(2)}`;
+}
 
 export default function ToastProvider({ children }: { children: ReactNode }) {
   const [toasts, setToasts] = useState<Toast[]>([]);
 
   const showToast = useCallback((message: string, type: ToastType = "success") => {
-    const id = randomUUID();
+    const id = createToastId();
     const newToast: Toast = { id, message, type };
-    
+
     setToasts((prev) => [...prev, newToast]);
-    
-    // Auto-dismiss after duration
+
     setTimeout(() => {
       setToasts((prev) => prev.filter((t) => t.id !== id));
     }, TOAST_DURATION);
@@ -31,4 +36,3 @@ export default function ToastProvider({ children }: { children: ReactNode }) {
     </ToastContext.Provider>
   );
 }
-
