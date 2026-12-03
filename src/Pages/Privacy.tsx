@@ -5,12 +5,7 @@ const SUPPORT_EMAIL = "lee.dyer.dev@gmail.com";
 export default function Privacy() {
   return (
     <div className="min-h-screen flex flex-col bg-my-blue-dark text-my-white-dark">
-      <Header
-        links={[
-          { label: "Home", href: "/" },
-          { label: "Support", href: "/support" },
-        ]}
-      />
+      <Header />
       <div className="flex-1 flex flex-col items-center justify-start py-8 px-4 pt-16">
         <h1 className="text-2xl text-my-white-light mb-2">Privacy Policy</h1>
         <p className="text-center text-my-white-light max-w-md mb-8 text-sm">
@@ -125,7 +120,7 @@ export default function Privacy() {
             href="/support"
             className="text-my-green-base hover:underline"
           >
-            Support
+            Help & FAQ
           </a>
           <span className="mx-2">·</span>
           <a

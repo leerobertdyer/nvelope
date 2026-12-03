@@ -43,12 +43,7 @@ const FAQS: { q: string; a: React.ReactNode }[] = [
 export default function Support() {
   return (
     <div className="min-h-screen flex flex-col bg-my-blue-dark text-my-white-dark">
-      <Header
-        links={[
-          { label: "Home", href: "/" },
-          { label: "Feedback", href: "/feedback" },
-        ]}
-      />
+      <Header />
       <div className="flex-1 flex flex-col items-center justify-start py-8 px-4 pt-16 ">
         <div className="flex flex-col justify-around items-center gap-4 mb-10">
           <div
@@ -62,7 +57,7 @@ export default function Support() {
           />
           <div className="flex flex-col items-center justify-center">
             <h1 className="text-2xl text-my-white-light mb-2">
-              Nvelopes Support
+              Nvelopes Help & FAQ
             </h1>
             <p className="text-center text-my-white-light max-w-md mb-8">
               Need help with Nvelopes? Find answers below, or reach out directly

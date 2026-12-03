@@ -18,6 +18,7 @@ function App() {
         <Route path="/" element={<Home />} />
         <Route path="/feedback" element={<Feedback />} />
         <Route path="/support" element={<Support />} />
+        <Route path="/help" element={<Support />} />
         <Route path="/privacy" element={<Privacy />} />
         <Route path="/i/:token" element={<InviteLandingPage />} />
         <Route path="/invite/:token" element={<InviteLandingPage />} />
