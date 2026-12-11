@@ -10,7 +10,7 @@ export default function Home() {
         <p className="text-sm text-my-white-light max-w-md">
           Old School Budgeting for the Digital Age
         </p>
-        <AppStoreBanner appStoreId="" message="Download on the App Store" />
+        <AppStoreBanner appStoreId="6794966079" message="Download on the App Store" />
       </div>
     </div>
   );
