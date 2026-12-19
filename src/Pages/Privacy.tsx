@@ -1,13 +1,13 @@
 import Header from "../components/Nav/Header";
-
-const SUPPORT_EMAIL = "lee.dyer.dev@gmail.com";
+import Footer from "../components/Footer";
+import { SUPPORT_EMAIL } from "../config/site";
 
 export default function Privacy() {
   return (
     <div className="min-h-screen flex flex-col bg-my-blue-dark text-my-white-dark">
       <Header />
       <div className="flex-1 flex flex-col items-center justify-start py-8 px-4 pt-16">
-        <h1 className="text-2xl text-my-white-light mb-2">Privacy Policy</h1>
+        <h1 className="font-display text-2xl text-my-white-light mb-2">Privacy Policy</h1>
         <p className="text-center text-my-white-light max-w-md mb-8 text-sm">
           Last updated: August 9, 2026
         </p>
@@ -115,22 +115,8 @@ export default function Privacy() {
           </section>
         </div>
 
-        <footer className="mt-4 text-center text-sm text-my-white-light">
-          <a
-            href="/support"
-            className="text-my-green-base hover:underline"
-          >
-            Help & FAQ
-          </a>
-          <span className="mx-2">·</span>
-          <a
-            href={`mailto:${SUPPORT_EMAIL}`}
-            className="text-my-green-base hover:underline"
-          >
-            {SUPPORT_EMAIL}
-          </a>
-        </footer>
       </div>
+      <Footer />
     </div>
   );
 }

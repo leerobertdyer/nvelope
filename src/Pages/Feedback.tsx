@@ -1,5 +1,6 @@
 import { useState } from "react";
 import Header from "../components/Nav/Header";
+import Footer from "../components/Footer";
 import Button from "../components/Buttons/Button";
 import TextInput from "../components/TextInput";
 import { IoStar, IoStarOutline } from "react-icons/io5";
@@ -121,22 +122,8 @@ export default function Feedback() {
             {isSubmitting ? "Sending…" : "Send feedback"}
           </Button>
         </form>
-
-        <footer className="mt-12 text-center text-sm text-my-white-light">
-          <a
-            href="https://www.leedyer.com"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-my-green-base hover:underline"
-          >
-            www.leedyer.com
-          </a>
-          <span className="mx-2">·</span>
-          <a href="mailto:lee.dyer.dev@gmail.com" className="text-my-green-base hover:underline">
-            lee.dyer.dev@gmail.com
-          </a>
-        </footer>
       </div>
+      <Footer />
     </div>
   );
 }

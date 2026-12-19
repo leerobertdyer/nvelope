@@ -8,7 +8,10 @@
 }
 
 body {
-    font-family: 'posten', sans-serif;
+    /* Base body copy uses the readable sans-serif stack; use the
+       `font-display` utility class on headings/wordmarks that should keep
+       the posten brand font. See the comment in src/index.css. */
+    font-family: var(--font-sans);
 }
 
 body > *{

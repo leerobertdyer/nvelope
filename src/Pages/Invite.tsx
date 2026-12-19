@@ -3,6 +3,7 @@ import { useParams } from "react-router-dom";
 import { type Invite } from "../types";
 import { getInviteToken } from "../firebase/invites";
 import { AppStoreBanner } from "../components/IosAppStoreBanner";
+import { APP_STORE_ID } from "../config/site";
 
 export default function InviteLandingPage() {
   const { token: inviteToken = "" } = useParams<{ token: string }>();
@@ -32,7 +33,7 @@ export default function InviteLandingPage() {
 
   return (
     <div className="flex flex-col justify-center items-center h-screen w-full gap-8">
-      <AppStoreBanner appStoreId="" />
+      <AppStoreBanner appStoreId={APP_STORE_ID} />
       <div className="flex flex-col gap-2 text-my-white-light justify-center items-center p-8 rounded-md w-full">
         <div className="flex justify-between items-center w-fit gap-4 bg-my-white-dark/80 text-my-black-dark pr-8 overflow-hidden rounded-md">
           <p className="w-[30%] p-4 h-full flex items-center justify-center bg-my-black-base text-my-white-base">

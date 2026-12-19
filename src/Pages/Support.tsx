@@ -1,6 +1,6 @@
 import Header from "../components/Nav/Header";
-
-const SUPPORT_EMAIL = "lee.dyer.dev@gmail.com";
+import Footer from "../components/Footer";
+import { SUPPORT_EMAIL } from "../config/site";
 
 const FAQS: { q: string; a: React.ReactNode }[] = [
   {
@@ -56,7 +56,7 @@ export default function Support() {
             }}
           />
           <div className="flex flex-col items-center justify-center">
-            <h1 className="text-2xl text-my-white-light mb-2">
+            <h1 className="font-display text-2xl text-my-white-light mb-2">
               Nvelopes Help & FAQ
             </h1>
             <p className="text-center text-my-white-light max-w-md mb-8">
@@ -86,31 +86,8 @@ export default function Support() {
           ))}
         </div>
 
-        <footer className="mt-4 text-center text-sm text-my-white-light">
-          <a
-            href="/privacy"
-            className="text-my-green-base hover:underline"
-          >
-            Privacy
-          </a>
-          <span className="mx-2">·</span>
-          <a
-            href="https://www.leedyer.com"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-my-green-base hover:underline"
-          >
-            www.leedyer.com
-          </a>
-          <span className="mx-2">·</span>
-          <a
-            href={`mailto:${SUPPORT_EMAIL}`}
-            className="text-my-green-base hover:underline"
-          >
-            {SUPPORT_EMAIL}
-          </a>
-        </footer>
       </div>
+      <Footer />
     </div>
   );
 }

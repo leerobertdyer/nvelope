@@ -4,10 +4,14 @@ import { IoClose, IoMenu } from "react-icons/io5";
 
 const NAV_LINKS = [
   { label: "Home", href: "/" },
+  { label: "Guides", href: "/guides" },
   { label: "Help", href: "/support" },
   { label: "Feedback", href: "/feedback" },
   { label: "Privacy", href: "/privacy" },
 ];
+
+/** Guide article routes that should also highlight the "Guides" nav item. */
+const GUIDE_ARTICLE_PATHS = ["/how-envelope-budgeting-works", "/debt-snowball-explained"];
 
 export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -16,7 +20,9 @@ export default function Header() {
   const isActive = (href: string) =>
     href === "/"
       ? pathname === "/"
-      : pathname === href || (href === "/support" && pathname === "/help");
+      : pathname === href ||
+        (href === "/support" && pathname === "/help") ||
+        (href === "/guides" && GUIDE_ARTICLE_PATHS.includes(pathname));
 
   return (
     <>
@@ -32,7 +38,7 @@ export default function Header() {
               alt="Nvelopes"
               className="w-8 h-8 rounded-lg"
             />
-            <span>Nvelopes</span>
+            <span className="font-display">Nvelopes</span>
           </Link>
 
           <nav aria-label="Main navigation" className="hidden sm:flex items-center gap-1">

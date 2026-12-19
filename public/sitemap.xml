@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  This file is a dev-time fallback. The production build regenerates it from
+  src/config/site.ts's ROUTE_META (see scripts/generate-static-routes.mjs),
+  so the real source of truth for which routes are listed here is that file,
+  not this one. Edit ROUTE_META and re-run `npm run build` instead of hand
+  editing this file for production.
+-->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://www.nvelopes.app/</loc>
+  </url>
+  <url>
+    <loc>https://www.nvelopes.app/guides</loc>
+  </url>
+  <url>
+    <loc>https://www.nvelopes.app/how-envelope-budgeting-works</loc>
+  </url>
+  <url>
+    <loc>https://www.nvelopes.app/debt-snowball-explained</loc>
+  </url>
+  <url>
+    <loc>https://www.nvelopes.app/support</loc>
+  </url>
+  <url>
+    <loc>https://www.nvelopes.app/feedback</loc>
+  </url>
+  <url>
+    <loc>https://www.nvelopes.app/privacy</loc>
+  </url>
+</urlset>

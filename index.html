@@ -5,18 +5,64 @@
     <link rel="icon" type="image/png" href="/images/nvelopesIconV2.png" />
     <link rel="apple-touch-icon" href="/images/nvelopesIconV2.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Nvelopes - Oldschool Budgeting</title>
+    <title>Nvelopes: Envelope Budgeting App</title>
+    <meta
+      name="description"
+      content="Grandpa-approved envelope budgeting for your iPhone. Track bills, pay off debt with the snowball method, and share a budget with your partner — free."
+    />
+    <link rel="canonical" href="https://www.nvelopes.app/" />
+
+    <!--
+      Apple Smart App Banner: when this page is opened in iPhone Safari, iOS
+      shows a native "Open" / "Get" bar at the top of the browser linking
+      straight to the app. `app-argument` is the URL iOS opens inside the app
+      if it's already installed; omit it entirely rather than pointing it
+      somewhere invalid, since Safari silently drops the whole banner if
+      `app-argument` fails to resolve.
+    -->
+    <meta name="apple-itunes-app" content="app-id=6794966079" />
+
     <!-- Open Graph / Facebook (absolute URLs required for link previews in iMessage, Slack, etc.) -->
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://www.nvelopes.app" />
-    <meta property="og:title" content="Nvelopes - Oldschool Budgeting" />
-    <meta property="og:description" content="Budget with envelopes. Track pay periods, bills, and spending." />
-    <meta property="og:image" content="https://www.nvelopes.app/images/nvelopesIconV2.png" />
+    <meta property="og:title" content="Nvelopes: Envelope Budgeting App" />
+    <meta
+      property="og:description"
+      content="Grandpa-approved envelope budgeting for your iPhone. Track bills, pay off debt with the snowball method, and share a budget with your partner — free."
+    />
+    <meta property="og:image" content="https://www.nvelopes.app/images/og-preview.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
     <!-- Twitter -->
-    <meta name="twitter:card" content="summary" />
-    <meta name="twitter:title" content="Nvelopes - Oldschool Budgeting" />
-    <meta name="twitter:description" content="Budget with envelopes. Track pay periods, bills, and spending." />
-    <meta name="twitter:image" content="https://www.nvelopes.app/images/nvelopesIconV2.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Nvelopes: Envelope Budgeting App" />
+    <meta
+      name="twitter:description"
+      content="Grandpa-approved envelope budgeting for your iPhone. Track bills, pay off debt with the snowball method, and share a budget with your partner — free."
+    />
+    <meta name="twitter:image" content="https://www.nvelopes.app/images/og-preview.png" />
+
+    <!--
+      Structured data (schema.org SoftwareApplication) for the home page.
+      This is a hint to search engines about what the app is and that it's
+      free; it does not control App Store ranking and isn't guaranteed to
+      produce a rich search result, but it's a low-cost, no-downside signal.
+    -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "Nvelopes: Envelope Budgeting",
+        "applicationCategory": "FinanceApplication",
+        "operatingSystem": "iOS",
+        "url": "https://www.nvelopes.app/",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      }
+    </script>
   </head>
   <body>
     <div id="root"></div>

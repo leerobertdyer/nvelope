@@ -1,12 +1,14 @@
+import { APP_STORE_ID } from "../config/site";
+
 interface AppStoreBannerProps {
-  /** Numeric App Store ID, e.g. "123456789" — from your App Store Connect listing URL. */
-  appStoreId: string;
+  /** Numeric App Store ID, e.g. "123456789" — from your App Store Connect listing URL. Defaults to Nvelopes' own ID so callers don't have to pass it every time. */
+  appStoreId?: string;
   appName?: string;
   message?: string;
 }
 
 export function AppStoreBanner({
-  appStoreId,
+  appStoreId = APP_STORE_ID,
   appName = "Nvelopes",
   message = "Get the app to accept your invite",
 }: AppStoreBannerProps) {
@@ -17,17 +19,17 @@ export function AppStoreBanner({
   const appStoreUrl = `https://apps.apple.com/app/id${appStoreId}`;
 
   return (
-    <div className="flex items-center gap-4 bg-my-white-base p-2 rounded-xl">
+    <div className="inline-flex items-center gap-4 bg-my-white-base p-2 rounded-xl shadow-sm">
       <a
         href={appStoreUrl}
-        className="bg-my-white-dark text-my-white-dark p-2 rounded-lg flex justify-around gap-2"
+        className="bg-my-white-dark text-my-white-dark p-2 rounded-lg flex justify-around gap-2 transition-transform hover:scale-[1.02] focus:outline-none focus-visible:ring-2 focus-visible:ring-my-green-dark"
       >
-        <div className="flex items-center justify-center rounded-lg bg-my-black-dark w-[4rem] h-[4rem]">
+        <div className="flex items-center justify-center rounded-lg bg-my-black-dark w-[4rem] h-[4rem] shrink-0">
           <AppleGlyph />
         </div>
 
         <div className="px-4 h-full flex flex-col items-start justify-center">
-          <div className="text-xl text-my-green-dark">{appName}</div>
+          <div className="font-display text-xl text-my-green-dark">{appName}</div>
           <div className="text-xs text-my-black-dark">{message}</div>
         </div>
       </a>
